@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Logo Portfolio | HAJK Brand Studio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black:  #1A1A1A;
+    --khaki:  #3B3A2F;
+    --stone:  #9E9689;
+    --offwht: #F5F0EB;
+    --brass:  #B8935A;
+  }
+
+  body {
+    background: var(--offwht);
+    color: var(--black);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+  }
+
+  .portfolio-header {
+    background: var(--black);
+    color: var(--offwht);
+    padding: 60px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .portfolio-header .studio-tag {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .portfolio-header h1 {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 6px;
+  }
+  .portfolio-header .meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--stone);
+    line-height: 2.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .section {
+    padding: 80px;
+    border-bottom: 1px solid #ddd;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .overview-item h3 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--brass);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .overview-item p {
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+  .logo-card {
+    background: var(--offwht);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    border: 1px solid #ddd;
+  }
+  .logo-card.dark { background: var(--black); }
+  .logo-card.khaki { background: var(--khaki); }
+  .logo-card svg { max-width: 100%; height: auto; }
+  .logo-card-label {
+    margin-top: 24px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .logo-card.dark .logo-card-label,
+  .logo-card.khaki .logo-card-label { color: var(--stone); }
+
+  .palette-row {
+    display: flex;
+    height: 80px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .palette-swatch {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 14px;
+  }
+  .palette-swatch span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .type-sample {
+    border-left: 3px solid var(--brass);
+    padding-left: 24px;
+  }
+  .type-sample .type-name {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .type-sample .type-display {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--black);
+  }
+  .type-sample .type-detail {
+    font-size: 11px;
+    color: var(--stone);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  .mockup-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  /* Namecard on dark bg */
+  .mockup-namecard {
+    background: var(--khaki);
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .forge-card {
+    width: 300px;
+    height: 170px;
+    background: var(--black);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 32px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .forge-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--brass);
+  }
+  .forge-card .fc-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--offwht);
+    margin-bottom: 2px;
+  }
+  .forge-card .fc-sub {
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .forge-card .fc-info {
+    font-size: 9px;
+    color: var(--stone);
+    line-height: 2;
+    letter-spacing: 0.5px;
+  }
+
+  /* Uniform mockup (flat design) */
+  .mockup-uniform {
+    background: var(--black);
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tshirt-shape {
+    width: 200px;
+    height: 220px;
+    position: relative;
+  }
+  .tshirt-shape svg { width: 100%; height: 100%; }
+
+  .portfolio-footer {
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .portfolio-footer .footer-studio {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .portfolio-footer .footer-note {
+    font-size: 10px;
+    color: var(--stone);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header class="portfolio-header">
+  <div>
+    <div class="studio-tag">HAJK Brand Studio — Portfolio</div>
+    <h1>FORGE</h1>
+  </div>
+  <div class="meta">
+    <div>로고 디자인</div>
+    <div>2026. 04</div>
+    <div style="color:var(--brass)">PT 스튜디오 브랜딩</div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-label">Brand Overview</div>
+  <div class="overview-grid">
+    <div class="overview-item">
+      <h3>업종</h3>
+      <p>퍼스널 트레이닝 스튜디오<br>강남구 논현동</p>
+    </div>
+    <div class="overview-item">
+      <h3>키워드</h3>
+      <p>단단한 · 절제된 · 집중<br>고요한 강함</p>
+    </div>
+    <div class="overview-item">
+      <h3>타겟</h3>
+      <p>25–45세 남성<br>체형 교정, 전문 PT 희망 직장인</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Logo Concepts</div>
+  <div class="logo-grid">
+    <!-- A: Geometric F + Wordmark -->
+    <div class="logo-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="100%" height="auto">
+        <rect width="500" height="260" fill="#F5F0EB"/>
+        <g transform="translate(40, 70)">
+          <rect x="0" y="0" width="16" height="120" fill="#1A1A1A"/>
+          <rect x="0" y="0" width="62" height="16" fill="#1A1A1A"/>
+          <rect x="0" y="52" width="46" height="14" fill="#1A1A1A"/>
+          <polygon points="80,120 96,120 96,100 80,120" fill="#B8935A"/>
+        </g>
+        <text x="168" y="165" font-family="'Arial Narrow',Arial,sans-serif" font-size="68" letter-spacing="6" fill="#1A1A1A" font-weight="700">FORGE</text>
+        <text x="168" y="193" font-family="Arial,sans-serif" font-size="11" letter-spacing="5" fill="#9E9689">PERSONAL TRAINING STUDIO</text>
+      </svg>
+      <div class="logo-card-label">시안 A — F 심볼 + 워드마크</div>
+    </div>
+
+    <!-- B: Shield emblem -->
+    <div class="logo-card" style="background:#f0ebe4">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="80%" height="auto">
+        <rect width="340" height="380" fill="#F0EBE4"/>
+        <path d="M170,30 L300,80 L300,210 Q300,310 170,350 Q40,310 40,210 L40,80 Z" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+        <path d="M170,48 L282,92 L282,210 Q282,298 170,332 Q58,298 58,210 L58,92 Z" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+        <text x="170" y="185" font-family="'Arial Narrow',Arial,sans-serif" font-size="48" letter-spacing="4" fill="#1A1A1A" font-weight="700" text-anchor="middle">FORGE</text>
+        <line x1="90" y1="200" x2="250" y2="200" stroke="#B8935A" stroke-width="1.2"/>
+        <text x="170" y="224" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="3.5" fill="#3B3A2F" text-anchor="middle">PT STUDIO</text>
+        <circle cx="150" cy="62" r="2.5" fill="#B8935A"/>
+        <circle cx="170" cy="56" r="2.5" fill="#B8935A"/>
+        <circle cx="190" cy="62" r="2.5" fill="#B8935A"/>
+      </svg>
+      <div class="logo-card-label">시안 B — 방패 엠블럼</div>
+    </div>
+
+    <!-- C: Minimal wordmark on black -->
+    <div class="logo-card dark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="100%" height="auto">
+        <rect width="500" height="200" fill="#1A1A1A"/>
+        <text x="250" y="120" font-family="'Arial Narrow',Arial,sans-serif" font-size="80" letter-spacing="2" fill="#F5F0EB" font-weight="700" text-anchor="middle">FORGE</text>
+        <line x1="60" y1="138" x2="440" y2="138" stroke="#B8935A" stroke-width="1.5"/>
+      </svg>
+      <div class="logo-card-label">시안 C — 미니멀 워드마크</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Color Palette</div>
+  <div class="palette-row">
+    <div class="palette-swatch" style="background:#1A1A1A"><span>#1A1A1A Charcoal Black</span></div>
+    <div class="palette-swatch" style="background:#3B3A2F"><span>#3B3A2F Dark Khaki</span></div>
+    <div class="palette-swatch" style="background:#9E9689"><span>#9E9689 Warm Stone</span></div>
+    <div class="palette-swatch" style="background:#B8935A"><span>#B8935A Aged Brass</span></div>
+    <div class="palette-swatch" style="background:#F5F0EB"><span style="color:#999">#F5F0EB Off White</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Typography</div>
+  <div class="type-row">
+    <div class="type-sample">
+      <div class="type-name">Main — Aktiv Grotesk / Arial Narrow</div>
+      <div class="type-display" style="font-family:'Arial Narrow',Arial,sans-serif;font-weight:700;letter-spacing:4px">FORGE</div>
+      <div class="type-detail">Bold · Condensed · Logo Use</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-name">Sub — Tracking 400+</div>
+      <div class="type-display" style="font-family:Arial,sans-serif;font-weight:400;font-size:20px;color:var(--brass);letter-spacing:6px">PT STUDIO</div>
+      <div class="type-detail">Regular · Wide Tracking · Sub Text</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Application Mockup</div>
+  <div class="mockup-row">
+    <div class="mockup-namecard">
+      <div class="forge-card">
+        <div class="fc-name">FORGE</div>
+        <div class="fc-sub">Personal Training Studio</div>
+        <div class="fc-info">
+          박재민  Head Trainer<br>
+          forge.pt.studio@naver.com<br>
+          서울 강남구 논현동
+        </div>
+      </div>
+    </div>
+    <div class="mockup-uniform">
+      <!-- T-shirt flat design with logo -->
+      <svg viewBox="0 0 240 260" width="200" height="220" xmlns="http://www.w3.org/2000/svg">
+        <!-- T-shirt shape -->
+        <path d="M60,0 L0,60 L40,80 L40,260 L200,260 L200,80 L240,60 L180,0 Q160,30 120,30 Q80,30 60,0 Z"
+              fill="#3B3A2F"/>
+        <!-- Logo on chest -->
+        <text x="120" y="155" font-family="'Arial Narrow',Arial,sans-serif" font-size="22" font-weight="700"
+              fill="#F5F0EB" letter-spacing="3" text-anchor="middle">FORGE</text>
+        <line x1="70" y1="164" x2="170" y2="164" stroke="#B8935A" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer class="portfolio-footer">
+  <div class="footer-studio">HAJK Brand Studio</div>
+  <div class="footer-note">© 2026 · 본 포트폴리오는 HAJK 브랜드 스튜디오의 저작물입니다</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAJK Brand Studio — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0D0D0D;
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 48px 80px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .studio {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .meta {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #555;
+    text-align: right;
+    line-height: 2;
+    text-transform: uppercase;
+  }
+  main {
+    flex: 1;
+    padding: 80px;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .card {
+    background: #111;
+    padding: 48px 52px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .card:hover {
+    background: #161616;
+    border-color: rgba(255,255,255,0.12);
+  }
+  .card-tag {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+  .card-arrow {
+    position: absolute;
+    top: 48px;
+    right: 52px;
+    font-size: 18px;
+    color: #333;
+  }
+  .card:hover .card-arrow { color: #888; }
+
+  /* accent colors */
+  .card.herue .card-title { color: #fff; }
+  .card.mound .card-title { color: #C4622D; }
+  .card.bloom .card-title { color: #C5917A; }
+  .card.forge .card-title { color: #B8935A; }
+
+  footer {
+    padding: 32px 80px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #333;
+    text-transform: uppercase;
+  }
+  .footer-right {
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="studio">HAJK Brand Studio</div>
+    <h1>Portfolio</h1>
+  </div>
+  <div class="meta">
+    <div>Design Files</div>
+    <div>2026. 04</div>
+  </div>
+</header>
+
+<main>
+  <div class="section-label">All Files</div>
+  <div class="grid">
+    <a class="card herue" href="herue_portfolio.html">
+      <div class="card-tag">Reference · Studio</div>
+      <div class="card-title">HERUE LAB</div>
+      <div class="card-desc">헤루랩 포트폴리오 레퍼런스<br>브랜드 스튜디오 작업 스타일 분석</div>
+      <div class="card-arrow">↗</div>
+    </a>
+    <a class="card mound" href="mound_portfolio.html">
+      <div class="card-tag">Logo Design · Bakery Cafe</div>
+      <div class="card-title">MOUND</div>
+      <div class="card-desc">베이커리 카페 로고 시안 3종<br>아치 엠블럼 · 룰 배지 · 다크 워드마크</div>
+      <div class="card-arrow">↗</div>
+    </a>
+    <a class="card bloom" href="bloom_portfolio.html">
+      <div class="card-tag">Logo Design · Floral Atelier</div>
+      <div class="card-title">BLOOM</div>
+      <div class="card-desc">플로럴 아뜰리에 로고 시안 3종<br>두 줄기 심볼 · 레터마크 컷 · 다크 럭셔리</div>
+      <div class="card-arrow">↗</div>
+    </a>
+    <a class="card forge" href="forge_portfolio.html">
+      <div class="card-tag">Logo Design · PT Studio</div>
+      <div class="card-title">FORGE</div>
+      <div class="card-desc">퍼스널 트레이닝 스튜디오 로고 시안 3종<br>평행 사선 · F 블록 · 다크 스택</div>
+      <div class="card-arrow">↗</div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-left">HAJK Brand Studio</div>
+  <div class="footer-right">© 2026</div>
+</footer>
+
+</body>
+</html>

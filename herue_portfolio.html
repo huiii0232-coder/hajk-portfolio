@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERUE LAB Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #888888;
+    --light-gray: #cccccc;
+    --dark-bg: #1a1a1a;
+    --page-w: 1456px;
+    --page-h: 816px;
+  }
+
+  body {
+    background: #333;
+    font-family: 'Noto Sans KR', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+  }
+
+  .page-label {
+    color: #aaa;
+    font-size: 13px;
+    font-family: 'Barlow', sans-serif;
+    align-self: flex-start;
+    margin-left: calc(50% - 728px);
+  }
+
+  /* ===== PAGE BASE ===== */
+  .page {
+    width: var(--page-w);
+    height: var(--page-h);
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .page-white {
+    background: #ffffff;
+  }
+
+  /* ===== HEADER NAV ===== */
+  .nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 52px;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-right {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: absolute;
+    bottom: 28px;
+    left: 52px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== PAGE 01 - COVER ===== */
+  #page01 {
+    background: var(--black);
+  }
+
+  .cover-logo-container {
+    position: absolute;
+    top: 52px;
+    left: 52px;
+  }
+
+  .cover-logo {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 80px;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .cover-logo .logo-text {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-hr-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    width: 68px;
+    height: 68px;
+    margin-right: 4px;
+    position: relative;
+  }
+
+  .logo-hr-mark::before {
+    content: 'HR.';
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--black);
+    letter-spacing: -0.05em;
+  }
+
+  .cover-contact {
+    position: absolute;
+    bottom: 52px;
+    left: 52px;
+    display: flex;
+    gap: 160px;
+    align-items: flex-end;
+  }
+
+  .cover-contact-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cover-contact-group span {
+    font-size: 13px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .cover-copyright {
+    position: absolute;
+    bottom: 52px;
+    right: 52px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cover-copyright span {
+    font-size: 13px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .cover-hr-badge {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    padding: 8px 14px;
+    letter-spacing: -0.02em;
+  }
+
+  /* ===== HERUE LOGO RECREATED ===== */
+  .herue-lab-logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+  }
+
+  .herue-lab-logo svg {
+    height: 80px;
+    width: auto;
+  }
+
+  /* ===== PAGE 02 - TABLE OF CONTENTS ===== */
+  #page02 .toc-title {
+    position: absolute;
+    top: 80px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  #page02 .toc-items {
+    position: absolute;
+    bottom: 140px;
+    left: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 80px;
+  }
+
+  .toc-num {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--white);
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .toc-text {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* ===== PAGE 03 - ABOUT ===== */
+  #page03 .about-logo {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+  }
+
+  #page03 .about-logo span {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  #page03 .about-stats {
+    position: absolute;
+    bottom: 220px;
+    left: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .about-stat-label {
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    min-width: 80px;
+  }
+
+  .about-stat-value {
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    margin-left: 32px;
+  }
+
+  .about-partner-logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: 32px;
+  }
+
+  .partner-badge {
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.5);
+    font-size: 11px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .partner-badge.yellow { background: #F5C400; color: #000; border-color: #F5C400; }
+  .partner-badge.red-dark { background: #8B1A1A; border-color: #8B1A1A; }
+  .partner-badge.blue { background: #2563EB; border-color: #2563EB; }
+
+  #page03 .about-info {
+    position: absolute;
+    bottom: 80px;
+    left: 52px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 32px;
+  }
+
+  .info-label {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .info-value {
+    font-size: 13px;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+  }
+
+  .info-value a {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  /* ===== PAGE 04 - WORK AREA ===== */
+  #page04 .section-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .work-area-grid {
+    position: absolute;
+    top: 160px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .work-area-row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .work-circle {
+    width: 280px;
+    height: 280px;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 24px;
+  }
+
+  .work-circle-en {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .work-circle-kr {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* ===== PAGE 05 - TEAM LEADERS ===== */
+  #page05 .team-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .team-members {
+    position: absolute;
+    top: 80px;
+    left: 380px;
+    right: 52px;
+    display: flex;
+    gap: 80px;
+  }
+
+  .team-member {
+    flex: 1;
+  }
+
+  .team-photo {
+    width: 220px;
+    height: 260px;
+    background: #333;
+    object-fit: cover;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .team-photo-placeholder {
+    width: 220px;
+    height: 260px;
+    background: linear-gradient(135deg, #2a2a2a, #444);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .team-photo-placeholder span {
+    color: #666;
+    font-size: 12px;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .team-name {
+    font-size: 18px;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .team-title-text {
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.5;
+  }
+
+  .team-desc {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+  }
+
+  .team-bullets {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .team-bullet {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Noto Sans KR', sans-serif;
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .team-bullet::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+  }
+
+  /* ===== PAGE 06 - COMPOSITION ===== */
+  #page06 .comp-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .comp-chart {
+    position: absolute;
+    top: 160px;
+    left: 52px;
+    right: 52px;
+    height: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .comp-row-top {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .comp-director-circle {
+    width: 140px;
+    height: 140px;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .comp-pm-group {
+    flex: 1;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 60px;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .comp-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .comp-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3a3a3a, #555);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .comp-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-family: 'Noto Sans KR', sans-serif;
+    text-align: center;
+  }
+
+  .comp-row-bottom {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 60px;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-left: 180px;
+  }
+
+  /* ===== PAGE 07 - WORK ===== */
+  #page07 .work-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .work-cards {
+    position: absolute;
+    top: 160px;
+    left: 52px;
+    right: 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    height: 520px;
+  }
+
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+
+  .work-card-bg {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .work-card-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .work-card-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--white);
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    z-index: 2;
+    line-height: 1.2;
+  }
+
+  .work-card-desc-kr {
+    font-size: 13px;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+    margin-top: 16px;
+    font-weight: 500;
+  }
+
+  .work-card-desc-en {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Barlow', sans-serif;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  /* ===== PAGE 08 - OUR APPROACH ===== */
+  #page08 .approach-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .approach-items {
+    position: absolute;
+    bottom: 60px;
+    left: 52px;
+    right: 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 80px;
+  }
+
+  .approach-item-full {
+    grid-column: 1 / -1;
+  }
+
+  .approach-num-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .approach-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.8;
+  }
+
+  /* ===== PAGE 09 - CERTIFICATE ===== */
+  #page09 .cert-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .cert-badges {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    display: flex;
+    gap: 120px;
+    align-items: flex-start;
+  }
+
+  .cert-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 260px;
+    text-align: center;
+  }
+
+  .cert-badge-circle {
+    width: 200px;
+    height: 200px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .cert-badge-inner {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cert-badge-stars {
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+
+  .cert-badge-name {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .cert-badge-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ===== PAGE 10 - CLIENTS ===== */
+  #page10 {
+    background: #1a1615;
+  }
+
+  #page10 .clients-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .clients-logos {
+    position: absolute;
+    bottom: 80px;
+    left: 52px;
+    right: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .clients-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .client-logo {
+    color: rgba(255,255,255,0.85);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .client-logo.kr {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ===== PAGE 11 - WORKS BXBI SECTION ===== */
+  #page11 .works-section-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  #page11 .works-subtitle {
+    position: absolute;
+    top: 72px;
+    left: 400px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  #page11 .works-tags {
+    position: absolute;
+    bottom: 80px;
+    left: 400px;
+    right: 52px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Barlow', sans-serif;
+    line-height: 1.8;
+  }
+
+  /* ===== WORK SHOWCASE PAGES ===== */
+  .showcase-page {
+    background: #ffffff;
+  }
+
+  .showcase-sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    padding: 28px 32px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .showcase-brand {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+  }
+
+  .showcase-brand span {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: #000;
+    letter-spacing: 0.1em;
+  }
+
+  .showcase-project-name {
+    position: absolute;
+    top: 100px;
+    left: 32px;
+  }
+
+  .showcase-project-name h2 {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: #000;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .showcase-project-name .sub {
+    font-size: 12px;
+    color: #666;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .showcase-meta {
+    position: absolute;
+    top: 220px;
+    left: 32px;
+  }
+
+  .showcase-meta-label {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #000;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    margin-top: 14px;
+  }
+
+  .showcase-meta-value {
+    font-size: 12px;
+    color: #333;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+  }
+
+  .showcase-works-label {
+    position: absolute;
+    top: 320px;
+    left: 32px;
+  }
+
+  .showcase-works-label .wlabel {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #000;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .showcase-works-label .wtag {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    color: #333;
+    font-weight: 600;
+    line-height: 2;
+    display: block;
+  }
+
+  .showcase-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 32px;
+    font-size: 10px;
+    color: #aaa;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .showcase-content {
+    position: absolute;
+    top: 0;
+    left: 260px;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    background: #ddd;
+  }
+
+  .showcase-img-block {
+    background: #e8e8e8;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .showcase-img-block.span-2 {
+    grid-column: span 2;
+  }
+
+  .showcase-img-block.span-row {
+    grid-row: span 2;
+  }
+
+  .img-label {
+    font-size: 11px;
+    color: #888;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  /* ===== CJ WORKON COLOR THEME ===== */
+  .cj-blue { background: #1B4BAE; }
+  .cj-red { background: #D42C2C; }
+  .cj-yellow { background: #F0B429; }
+  .cj-white { background: #ffffff; }
+
+  .cj-mockup {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E8EFF8, #C5D5EA);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cj-book-stack {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .cj-book {
+    display: flex;
+    flex-direction: column;
+    background: #1B4BAE;
+    padding: 16px 12px;
+    min-width: 100px;
+    min-height: 140px;
+    justify-content: flex-end;
+    align-items: flex-start;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .cj-book span {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  /* ===== TASK COLOR THEME ===== */
+  .task-teal { background: #1B7B6E; }
+
+  .task-mockup {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E8F4F1, #B8DDD7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== NGF COLOR THEME ===== */
+  .ngf-blue { background: #1A3FB5; }
+  .ngf-dark { background: #0D0D1A; }
+
+  /* ===== YOKMANG COFFEE THEME ===== */
+  .yokmang-brown { background: #7B5A2A; }
+  .yokmang-dark { background: #1A1A1A; }
+
+  /* ===== SEERIES MINIMAL THEME ===== */
+  .seeries-gray { background: #E8E8E8; }
+  .seeries-dark { background: #1A1A1A; }
+
+  /* ===== WORK PROCESS PAGE ===== */
+  #page-process .process-title {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .process-steps {
+    position: absolute;
+    top: 180px;
+    left: 52px;
+    right: 52px;
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+  }
+
+  .process-step {
+    flex: 1;
+    padding: 0 24px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+  }
+
+  .process-step:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .process-step-num {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .process-step-name {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .process-step-name-kr {
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .process-step-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.8;
+  }
+
+  /* Decorative elements */
+  .deco-line {
+    position: absolute;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ===== GRID / MOSAIC IMG LAYOUTS ===== */
+  .mosaic-3col {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mosaic-3col .big {
+    grid-row: span 2;
+  }
+
+  .mosaic-2x3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mosaic-top-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.3fr 1fr;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mosaic-mixed {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    grid-template-rows: 1.2fr 1fr;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Image placeholder with design content */
+  .design-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .design-preview .dp-title {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .design-preview .dp-logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== ALL SECTION TITLES (reuse) ===== */
+  .big-title {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  /* ===== NGF WORK PAGE ===== */
+  .ngf-content-grid {
+    position: absolute;
+    top: 0;
+    left: 260px;
+    right: 0;
+    bottom: 0;
+  }
+
+  .ngf-top {
+    height: 55%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3px;
+  }
+
+  .ngf-bottom {
+    height: 45%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3px;
+    margin-top: 3px;
+  }
+
+  /* Wreath SVG for certificates */
+  .wreath {
+    width: 200px;
+    height: 200px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 01: COVER ==================== -->
+<div class="page-label">Page 01 — Cover</div>
+<div class="page" id="page01">
+  <!-- HERUE LAB Logo -->
+  <div class="cover-logo-container">
+    <div style="display:flex; align-items:center; gap:2px;">
+      <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:80px; color:#fff; letter-spacing:-0.02em; line-height:1;">H</span>
+      <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:80px; color:#fff; letter-spacing:-0.02em; line-height:1;">E</span>
+      <!-- R with cutout effect -->
+      <span style="position:relative; display:inline-block; font-family:'Barlow',sans-serif; font-weight:900; font-size:80px; color:#fff; letter-spacing:-0.02em; line-height:1;">
+        <svg width="52" height="82" viewBox="0 0 52 82" style="display:block;">
+          <text x="0" y="74" font-family="Barlow" font-weight="900" font-size="80" fill="white" letter-spacing="-2">R</text>
+          <rect x="22" y="20" width="18" height="22" fill="black" rx="1"/>
+        </svg>
+      </span>
+      <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:80px; color:#fff; letter-spacing:-0.02em; line-height:1;">UE LAB.</span>
+    </div>
+  </div>
+
+  <!-- Contact Info Bottom Left -->
+  <div class="cover-contact">
+    <div class="cover-contact-group">
+      <span>Tel. 02 416 2621</span>
+      <span>Email. official@heruelab.com</span>
+    </div>
+    <div class="cover-contact-group">
+      <span>www.herue-lab.com</span>
+      <span>Instagram @herue_design</span>
+    </div>
+  </div>
+
+  <!-- Copyright + Badge Bottom Right -->
+  <div class="cover-copyright">
+    <span>Copyrights 2023. HERUE all rights reserved.</span>
+    <div style="background:#fff; padding:10px 14px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:24px; color:#000; letter-spacing:-0.02em;">HR.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 02: TABLE OF CONTENTS ==================== -->
+<div class="page-label">Page 02 — Table of Contents</div>
+<div class="page" id="page02">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="toc-title">TABLE OF CONTENTS</div>
+
+  <div class="toc-items">
+    <div class="toc-item">
+      <span class="toc-num">01</span>
+      <span class="toc-text">WORK AREA</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-num">02</span>
+      <span class="toc-text">CLIENTS</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-num">03</span>
+      <span class="toc-text">WORKS</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-num">04</span>
+      <span class="toc-text">WORK PROCESS</span>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 03: ABOUT / COMPANY INFO ==================== -->
+<div class="page-label">Page 03 — Company Info</div>
+<div class="page" id="page03">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="about-logo">
+    <span>HERUE LAB.</span>
+  </div>
+
+  <div class="about-stats">
+    <div class="about-stat-row">
+      <span class="about-stat-label">업력</span>
+      <span class="about-stat-value">3Year+</span>
+    </div>
+    <div class="about-stat-row">
+      <span class="about-stat-label">협력사</span>
+      <div class="about-partner-logos">
+        <span class="partner-badge yellow">F FILAMENTREE</span>
+        <span class="partner-badge red-dark">⊞ RAUM DESIGN</span>
+        <span class="partner-badge blue">✓ 이상한마케팅</span>
+      </div>
+    </div>
+    <div class="about-stat-row">
+      <span class="about-stat-label">프로젝트</span>
+      <span class="about-stat-value">1000+</span>
+    </div>
+  </div>
+
+  <div class="about-info">
+    <span class="info-label">Company</span>
+    <span class="info-value">디자인 에이전시 헤루</span>
+    <span class="info-label">Since</span>
+    <span class="info-value">2020.04</span>
+    <span class="info-label">CEO</span>
+    <span class="info-value">Kim Hye lee</span>
+    <span class="info-label">Address</span>
+    <span class="info-value">서울특별시 성동구 무학로 6길 19, 202호</span>
+    <span class="info-label">Contact</span>
+    <span class="info-value">02.416.2621</span>
+    <span class="info-label">URL</span>
+    <span class="info-value"><a href="#">www.herue-lab.com</a></span>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 04: WORK AREA ==================== -->
+<div class="page-label">Page 04 — Work Area</div>
+<div class="page" id="page04">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="section-title">WORK AREA</div>
+
+  <div class="work-area-grid">
+    <div class="work-area-row">
+      <div class="work-circle">
+        <span class="work-circle-en">Logo<br>& Brand Storytelling</span>
+        <span class="work-circle-kr">BXBI 디자인</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">Naming</span>
+        <span class="work-circle-kr">네이밍</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">Graphic Design</span>
+        <span class="work-circle-kr">그래픽 디자인</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">Editorial Design</span>
+        <span class="work-circle-kr">편집물 디자인</span>
+      </div>
+    </div>
+    <div class="work-area-row">
+      <div class="work-circle">
+        <span class="work-circle-en">Web Development<br>& App Design</span>
+        <span class="work-circle-kr">UXUI 디자인</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">Package Design</span>
+        <span class="work-circle-kr">패키지 디자인</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">Interior Concept<br>& Perspective Drawing</span>
+        <span class="work-circle-kr">인테리어 컨셉 기획<br>및 투시도 제작</span>
+      </div>
+      <div class="work-circle">
+        <span class="work-circle-en">NFT Design</span>
+        <span class="work-circle-kr">NFT 디자인</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 05: TEAM LEADERS ==================== -->
+<div class="page-label">Page 05 — Team Leaders</div>
+<div class="page" id="page05">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="team-title">TEAM<br>LEADERS</div>
+
+  <div class="team-members">
+    <div class="team-member">
+      <div class="team-photo-placeholder">
+        <span>Photo</span>
+      </div>
+      <div class="team-name">김혜리 Kim Hye lee</div>
+      <div class="team-title-text">(주)헤루 디자인 에이전시 대표 디렉터<br>약 500개 넘는 디자인 프로젝트 총괄</div>
+      <div class="team-desc">하정우 x 슈퍼노멀 프로젝트 cco, CJ Work on 직원 ux 카타로그, 욕망의 북카페, 청담 인피니 바, SBS 런닝맨 이커머스몰, LG IDC 웹디자인, 서울대학교 항공학부 리뉴얼, 슈퍼카 라운지 어플, 삼성병원 뇌전증 지원센터, 머슬매니아 대회 NGF 등</div>
+      <div class="team-bullets">
+        <div class="team-bullet">HONGIK U visual design MA</div>
+        <div class="team-bullet">(주)셀럽체인 / (하정우 NFT 프로젝트 총괄) 디자인 고문</div>
+        <div class="team-bullet">대학교 디자인과 강사</div>
+        <div class="team-bullet">각종 디자인 수업 초청 강사 (스타트업 프런티어, 소상공인 창업 아카데미 등)</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="team-photo-placeholder">
+        <span>Photo</span>
+      </div>
+      <div class="team-name">송채운 Song Chae Un</div>
+      <div class="team-title-text">(주)헤루 디자인 에이전시 TF 디렉터</div>
+      <div class="team-desc">2020 CONVERSE 크리에이티브 워크샵 메인 호스트 및 기획, 하정우x슈퍼노멀 NFT 프로젝트 TF디렉터 / 패션, 비주얼 디자인, 스타일링. 2022-2023 피씨엔 푸드 총괄 크리에이티브 디렉터</div>
+      <div style="margin-top:16px;">
+        <div class="team-desc" style="font-weight:700; color:rgba(255,255,255,0.8); font-size:12px; margin-bottom:8px;">마케팅 모델 부문 (19-23) 주요 이력</div>
+        <div class="team-desc">21 갤럭시 위치 4 광고 / 22 kb 국민카드 광고 모델 / 무신사 글로벌 모델<br>23 에스파 GIRLS 뮤직비디오 촬영 / 23 미장센 모델 / 23 HERA 39ETC 캠페인 모델</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 06: COMPOSITION ==================== -->
+<div class="page-label">Page 06 — Composition</div>
+<div class="page" id="page06">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="comp-title">COMPOSITION</div>
+
+  <div style="position:absolute; top:168px; left:52px; right:52px;">
+    <!-- Top Row -->
+    <div style="display:flex; align-items:center; gap:40px; margin-bottom:32px;">
+      <!-- Director Circle -->
+      <div style="width:148px; height:148px; border:1.5px solid rgba(255,255,255,0.6); border-radius:50%; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+        <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#3a3a3a,#555); display:flex; align-items:center; justify-content:center; font-size:28px;">👩</div>
+        <span style="font-size:13px; color:#fff; font-family:'Noto Sans KR',sans-serif;">디렉터</span>
+      </div>
+      <!-- Connector line -->
+      <div style="width:20px; height:1.5px; background:rgba(255,255,255,0.4);"></div>
+      <!-- PM Group -->
+      <div style="flex:1; border:1.5px solid rgba(255,255,255,0.3); border-radius:50px; padding:20px 32px; display:flex; justify-content:space-around; align-items:center;">
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2a2a4a,#444); display:flex; align-items:center; justify-content:center; font-size:28px;">🧑💡</div>
+          <span class="comp-role">각 프로젝트 PM</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2a3a2a,#444); display:flex; align-items:center; justify-content:center; font-size:28px;">👩</div>
+          <span class="comp-role">각 프로젝트 PM</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#3a2a2a,#444); display:flex; align-items:center; justify-content:center; font-size:28px;">👩🦱</div>
+          <span class="comp-role">각 프로젝트 PM</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2a3a3a,#444); display:flex; align-items:center; justify-content:center; font-size:28px;">🧑</div>
+          <span class="comp-role">각 프로젝트 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connector vertical lines -->
+    <div style="display:flex; margin-left:0; gap:40px; align-items:flex-start;">
+      <div style="width:148px; flex-shrink:0; display:flex; justify-content:center;">
+        <div style="width:1.5px; height:24px; background:rgba(255,255,255,0.3);"></div>
+      </div>
+      <div style="flex:1; display:flex; justify-content:center;">
+        <div style="width:1.5px; height:24px; background:rgba(255,255,255,0.3);"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div style="display:flex; align-items:stretch; gap:40px;">
+      <div style="width:148px; flex-shrink:0; display:flex; justify-content:center; align-items:center;">
+        <!-- Empty space aligns with director -->
+      </div>
+      <div style="flex:1; border:1.5px solid rgba(255,255,255,0.25); border-radius:50px; padding:20px 40px; display:flex; justify-content:space-around; align-items:center;">
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#1a1a2a,#333); display:flex; align-items:center; justify-content:center; font-size:28px;">👩💻</div>
+          <span class="comp-role">디자이너</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2a1a1a,#333); display:flex; align-items:center; justify-content:center; font-size:28px;">👩💻</div>
+          <span class="comp-role">디자이너</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#1a2a1a,#333); display:flex; align-items:center; justify-content:center; font-size:28px;">👊</div>
+          <span class="comp-role">협력사 (영상)</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#1a1a1a,#333); display:flex; align-items:center; justify-content:center; font-size:28px;">😊</div>
+          <span class="comp-role">협력사 (마케팅)</span>
+        </div>
+        <div class="comp-person">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2a2a1a,#333); display:flex; align-items:center; justify-content:center; font-size:28px;">😄</div>
+          <span class="comp-role">협력사 (인테리어)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 07: WORK (BRANDING + CROSS BRANDING) ==================== -->
+<div class="page-label">Page 07 — Work Overview</div>
+<div class="page" id="page07">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="work-title">WORK</div>
+
+  <div class="work-cards">
+    <!-- Branding Design Card -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="position:relative; height:260px; overflow:hidden; background:#1a1a1a;">
+        <div style="width:100%; height:100%; background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 50%,#1a1a1a 100%); display:flex; align-items:center; justify-content:center;">
+          <!-- Sketch book visual -->
+          <svg width="160" height="140" viewBox="0 0 160 140" style="opacity:0.6;">
+            <rect x="20" y="10" width="120" height="100" rx="4" fill="none" stroke="#666" stroke-width="1.5"/>
+            <line x1="40" y1="30" x2="130" y2="30" stroke="#555" stroke-width="1"/>
+            <line x1="40" y1="45" x2="130" y2="45" stroke="#555" stroke-width="1"/>
+            <line x1="40" y1="60" x2="110" y2="60" stroke="#555" stroke-width="1"/>
+            <rect x="40" y="70" width="40" height="28" rx="2" fill="#444"/>
+            <line x1="90" y1="75" x2="130" y2="75" stroke="#555" stroke-width="1"/>
+            <line x1="90" y1="85" x2="120" y2="85" stroke="#555" stroke-width="1"/>
+          </svg>
+        </div>
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:26px; color:#fff; text-align:center; letter-spacing:0.08em; line-height:1.2; text-transform:uppercase;">BRANDING<br>DESIGN</span>
+        </div>
+      </div>
+      <div class="work-card-desc-kr">헤루는 한국을 대표하는 크리에이티브 에이전시입니다. 브랜드의 기획부터 네이밍, 브랜딩, 디자인 등 컨텐츠제작을 제공합니다. 브랜드의 핵심 경쟁력인 모든 브랜딩 영역을 담당합니다.</div>
+      <div class="work-card-desc-en">Herue is a major creative agency in Korea. from brand planning to content creation such as naming, branding, design. We are responsible for the core competencies of the Branding, the Creative Area.</div>
+    </div>
+
+    <!-- Cross Branding Card -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="position:relative; height:260px; overflow:hidden; background:#1a1a1a;">
+        <div style="width:100%; height:100%; background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 50%,#1a1a1a 100%); display:flex; align-items:center; justify-content:center;">
+          <!-- Hand + pen visual -->
+          <svg width="160" height="140" viewBox="0 0 160 140" style="opacity:0.55;">
+            <ellipse cx="80" cy="80" rx="50" ry="50" fill="none" stroke="#666" stroke-width="1.5"/>
+            <line x1="80" y1="30" x2="80" y2="130" stroke="#555" stroke-width="1"/>
+            <line x1="30" y1="80" x2="130" y2="80" stroke="#555" stroke-width="1"/>
+            <circle cx="80" cy="80" r="8" fill="#444"/>
+          </svg>
+        </div>
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:26px; color:#fff; text-align:center; letter-spacing:0.08em; line-height:1.2; text-transform:uppercase;">CROSS<br>BRANDING</span>
+        </div>
+      </div>
+      <div class="work-card-desc-kr">우리는 영향력 있는 브랜드를 발굴하는데 중점을 두고 있습니다. 브랜드가 시장에서 성공할 수 있도록 브랜드 퍼블리싱 및 크로스 브랜딩을 통해 최적의 지원을 제공하며 함께 성장할 수 있는 위탁관리합니다.</div>
+      <div class="work-card-desc-en">We are focusing on finding influential brands. Strict criteria for qualification allow brands to be carefully discovered and successfully in the market place. Provide optimal support through brand publishing and cross-branding and outsource management to grow together.</div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 08: OUR APPROACH ==================== -->
+<div class="page-label">Page 08 — Our Approach</div>
+<div class="page" id="page08">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="approach-title">OUR APPROACH</div>
+
+  <div class="approach-items" style="top:220px; bottom:80px;">
+    <div class="approach-item-full">
+      <div class="approach-num-title">01 체계적인 디자인 시스템</div>
+      <div class="approach-desc">헤루는 디자이너 1:1 전담 서비스를 제공해드립니다. 여러분은 맡긴 즉시 카카오 채널을 통해 디자이너와 소통을 하실 수 있으며, 이러한 체계적인 디자인 서비스 시스템을 통해 여러분께 최상의 결과물을 만들어드릴 것을 약속드립니다.</div>
+    </div>
+    <div>
+      <div class="approach-num-title">02 오롯이 당신의 브랜드를 만듭니다</div>
+      <div class="approach-desc">헤루는 여러분의 성공적인 출발을 위한 의미있는 로고를 디자인합니다. 어떤 집단의 얼굴이 되는 로고는 곧 브랜드의 정체성입니다. 또한 브랜드의 영향력은 곧 비지니스의 경쟁력으로 직결됩니다. 영향력, 그 이상의 가치를 지닌 디자인을 위하여 헤루는 깊은 이해를 바탕으로 창의적인 디자인을 제안합니다.</div>
+    </div>
+    <div>
+      <div class="approach-num-title">03 사소한 부분까지 꼼꼼하게</div>
+      <div class="approach-desc">헤루는 모든 디자인을 직접 진행합니다. 외부 소스를 기반으로 한 로고는 절대 기업의 경영 철학을 담을 수 없기 때문입니다. 또한 선택되지 않은 시안이 있더라도 추후 재활용하지 않습니다. 쉽게 지나칠 수 있는 사소한 부분까지 꼼꼼하게, 그리고 완벽하게 진행하기 위해 집중합니다.</div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 09: CERTIFICATE ==================== -->
+<div class="page-label">Page 09 — Certificate</div>
+<div class="page" id="page09">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="cert-title">CERTIFICATE</div>
+
+  <div class="cert-badges">
+    <div class="cert-badge-item">
+      <div class="cert-badge-circle">
+        <!-- Wreath SVG -->
+        <svg class="wreath" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute; inset:0;">
+          <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <!-- Laurel wreath decoration -->
+          <g opacity="0.5">
+            <path d="M30 100 Q20 80 35 65 Q45 75 30 100Z" fill="none" stroke="#fff" stroke-width="0.8"/>
+            <path d="M25 100 Q15 120 32 132 Q42 120 25 100Z" fill="none" stroke="#fff" stroke-width="0.8"/>
+            <path d="M170 100 Q180 80 165 65 Q155 75 170 100Z" fill="none" stroke="#fff" stroke-width="0.8"/>
+            <path d="M175 100 Q185 120 168 132 Q158 120 175 100Z" fill="none" stroke="#fff" stroke-width="0.8"/>
+          </g>
+        </svg>
+        <div class="cert-badge-inner">
+          <div class="cert-badge-stars">★ ★ ★</div>
+          <div class="cert-badge-name">여성기업인증</div>
+        </div>
+      </div>
+      <div class="cert-badge-desc">헤루는 여성기업인증으로서 사회 내 여성의 위치를 높이고, 기업문화의 판도를 바꾸며 사회적인 트렌드를 선도하는 기업입니다.</div>
+    </div>
+
+    <div class="cert-badge-item">
+      <div class="cert-badge-circle">
+        <svg class="wreath" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute; inset:0;">
+          <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        </svg>
+        <div class="cert-badge-inner">
+          <div class="cert-badge-stars">★ ★ ★</div>
+          <div class="cert-badge-name">고용노동부장관상</div>
+        </div>
+      </div>
+      <div class="cert-badge-desc">헤루는 고용노동부장관상으로서 고용안정, 복지 증대, 혁신경영을 통해 청년들의 젊은 감각으로 만들어내는 트렌디하고 세련된 로고 브랜딩 역량을 인정받은 기업입니다.</div>
+    </div>
+
+    <div class="cert-badge-item">
+      <div class="cert-badge-circle">
+        <svg class="wreath" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute; inset:0;">
+          <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        </svg>
+        <div class="cert-badge-inner">
+          <div class="cert-badge-stars">★ ★ ★</div>
+          <div class="cert-badge-name" style="font-size:14px;">강남구청<br>우수창업기관</div>
+        </div>
+      </div>
+      <div class="cert-badge-desc">헤루는 강남구청 우수창업 기관으로서 여러 클라이언트와의 시너지 창출을 통해 그 영향력과 기량을 인정받은 기업이며, 지역창업 활성화에 이바지하였음을 인정받았습니다.</div>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 10: CLIENTS ==================== -->
+<div class="page-label">Page 10 — Clients</div>
+<div class="page" id="page10">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="clients-title">CLIENTS</div>
+
+  <div class="clients-logos">
+    <div class="clients-row">
+      <span class="client-logo">kt alpha</span>
+      <span class="client-logo">CJ WORK ON</span>
+      <span class="client-logo">SAMSUNG <span class="kr" style="font-size:13px;">삼성서울병원</span></span>
+      <span class="client-logo kr">서울대학교</span>
+      <span class="client-logo kr">국토교통부</span>
+      <span class="client-logo">KICT <span class="kr" style="font-size:11px;">한국건설기술연구원</span></span>
+    </div>
+    <div class="clients-row">
+      <span class="client-logo">● SBS</span>
+      <span class="client-logo">KYOBO <span class="kr" style="font-size:12px;">교보문고</span></span>
+      <span class="client-logo">KGU <span class="kr" style="font-size:12px;">경기대학교</span></span>
+      <span class="client-logo kr">거제시</span>
+      <span class="client-logo">KIA<sup>T</sup> <span class="kr" style="font-size:11px;">한국산업기술진흥원</span></span>
+      <span class="client-logo">POSTECH</span>
+      <span class="client-logo kr">국민대학교</span>
+    </div>
+    <div class="clients-row">
+      <span class="client-logo">LG</span>
+      <span class="client-logo">◆ CUBE ENTERTAINMENT</span>
+      <span class="client-logo">HAJUNGWOO</span>
+      <span class="client-logo kr">동덕여자대학교</span>
+      <span class="client-logo" style="font-style:italic;">grn+</span>
+      <span class="client-logo">GCA <span class="kr" style="font-size:11px;">경기콘텐츠진흥원</span></span>
+      <span class="client-logo">SUPERNORMAL</span>
+    </div>
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 11: WORKS — BXBI DESIGN ==================== -->
+<div class="page-label">Page 11 — Works: BXBI Design</div>
+<div class="page" id="page11">
+  <div class="nav">
+    <span class="nav-logo">HERUE LAB</span>
+    <span class="nav-right">PORTFOLIO</span>
+  </div>
+
+  <div class="works-section-title">WORKS</div>
+  <div class="works-subtitle">BXBI DESIGN</div>
+
+  <div class="works-tags">
+    Brand eXperience Design / Brand Identity Design / Naming / Graphic Design / Editorial Design<br>
+    / Package Design / Illustration / Design Guideline / Photography / NFT Design
+  </div>
+
+  <div class="footer">Copyrights 2023. HERUE all rights reserved.</div>
+</div>
+
+<!-- ==================== PAGE 12: CJ WORK ON (1) ==================== -->
+<div class="page-label">Page 12 — CJ Work On (Office Guide Book 1)</div>
+<div class="page page-white" id="page12">
+  <!-- Sidebar -->
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2>CJ WORK ON</h2>
+      <div class="sub">Office Guide Book</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">CJ WORK</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Editorial Design</span>
+      <span class="wtag">Design Guideline</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Content Grid -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:3px; background:#ddd;">
+    <!-- Large top-left -->
+    <div style="background:#E8EEF5; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="width:90%; height:90%; background:linear-gradient(145deg,#d8e4f0,#c5d5ea); display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 8px 24px rgba(0,0,0,0.15);">
+        <!-- CJ book spread mockup -->
+        <div style="display:flex; gap:3px;">
+          <div style="width:160px; height:220px; background:#1B4BAE; padding:16px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; gap:4px; margin-bottom:8px;">
+                <div style="width:10px; height:10px; background:#D42C2C; border-radius:50%;"></div>
+                <div style="width:10px; height:10px; background:#F0B429; border-radius:50%;"></div>
+                <div style="width:10px; height:10px; background:#1B4BAE; border:1px solid #fff; border-radius:50%;"></div>
+              </div>
+              <div style="color:#fff; font-family:'Barlow',sans-serif; font-weight:700; font-size:11px; line-height:1.3;">CJ WORK ON<br>Guide Book</div>
+            </div>
+            <div style="color:rgba(255,255,255,0.7); font-size:9px; font-family:'Noto Sans KR',sans-serif;">서울역, 여의도, 용산역</div>
+          </div>
+          <div style="width:160px; height:220px; background:#fff; padding:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:9px; color:#1B4BAE; letter-spacing:0.1em;">GUIDE OF CONTENT</div>
+            <div style="background:#D42C2C; padding:8px; color:#fff; font-size:8px; font-family:'Noto Sans KR',sans-serif; line-height:1.4;">CJ그룹 가꿈오피스<br>서울역 가이드북<br>목적 및 구성</div>
+            <div style="display:flex; flex-direction:column; gap:3px; margin-top:4px;">
+              <div style="height:4px; background:#1B4BAE; border-radius:2px; width:90%;"></div>
+              <div style="height:4px; background:#eee; border-radius:2px; width:70%;"></div>
+              <div style="height:4px; background:#eee; border-radius:2px; width:80%;"></div>
+              <div style="height:4px; background:#eee; border-radius:2px; width:60%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Right - Book cover held in hand -->
+    <div style="background:#f0e8d0; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="position:relative; width:140px; height:200px;">
+        <div style="width:140px; height:200px; background:linear-gradient(135deg,#1B4BAE,#0d2d6e); display:flex; flex-direction:column; padding:16px; justify-content:flex-end; box-shadow:4px 4px 16px rgba(0,0,0,0.3);">
+          <div style="display:flex; gap:3px; margin-bottom:10px;">
+            <div style="width:8px;height:8px;background:#D42C2C;border-radius:50%;"></div>
+            <div style="width:8px;height:8px;background:#F0B429;border-radius:50%;"></div>
+            <div style="width:8px;height:8px;background:#fff;border-radius:50%;"></div>
+          </div>
+          <div style="color:#fff; font-family:'Barlow',sans-serif; font-weight:700; font-size:13px; line-height:1.3;">CJ WORK ON<br>Guide Book</div>
+          <div style="color:rgba(255,255,255,0.6); font-size:9px; margin-top:4px; font-family:'Noto Sans KR',sans-serif;">서울역, 여의도, 용산역</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Left - Open spread -->
+    <div style="background:#D9E4F2; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <div style="display:flex; gap:2px; width:100%; max-width:380px; height:160px; box-shadow:0 4px 16px rgba(0,0,0,0.15);">
+        <div style="flex:1; background:#1B4BAE; padding:12px; display:flex; flex-direction:column; gap:4px;">
+          <div style="color:#fff; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">CJ WORK ON</div>
+          <div style="color:rgba(255,255,255,0.7); font-size:7px; font-family:'Noto Sans KR',sans-serif;">용산역 CJ WORK ON 아이파크몰</div>
+          <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+            <div style="width:60px; height:60px; border:1px solid rgba(255,255,255,0.3); border-radius:4px; display:flex; align-items:center; justify-content:center;">
+              <span style="color:rgba(255,255,255,0.5); font-size:20px;">🗺</span>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1; background:#fff; padding:12px; display:flex; flex-direction:column; gap:4px;">
+          <div style="color:#1B4BAE; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">동대문역 CJ W...</div>
+          <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+            <div style="width:60px; height:60px; border:1px solid #ddd; border-radius:4px; display:flex; align-items:center; justify-content:center;">
+              <span style="color:#ccc; font-size:20px;">🗺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Middle - Interior spread -->
+    <div style="background:#f5f5f5; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <div style="width:100%; height:100%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px;">
+        <div style="background:#1B4BAE; padding:8px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:rgba(255,255,255,0.6); font-size:9px; font-family:'Barlow',sans-serif; text-align:center;">FLOOR PLAN</span>
+        </div>
+        <div style="background:#D42C2C; padding:8px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:rgba(255,255,255,0.6); font-size:9px; font-family:'Barlow',sans-serif; text-align:center;">GUIDE</span>
+        </div>
+        <div style="background:#F0B429; padding:8px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:rgba(0,0,0,0.5); font-size:9px; font-family:'Barlow',sans-serif; text-align:center;">INFO</span>
+        </div>
+        <div style="background:#1a1a1a; padding:8px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:rgba(255,255,255,0.4); font-size:9px; font-family:'Barlow',sans-serif; text-align:center;">MAP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 13: CJ WORK ON (2) ==================== -->
+<div class="page-label">Page 13 — CJ Work On (Office Guide Book 2)</div>
+<div class="page page-white" id="page13">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2>CJ WORK ON</h2>
+      <div class="sub">Office Guide Book</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">CJ WORK</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Editorial Design</span>
+      <span class="wtag">Design Guideline</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Content Grid: Top big + bottom 3 -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-rows:1.2fr 1fr; gap:3px; background:#ddd;">
+    <!-- Top row: 2 images -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px;">
+      <div style="background:#C5D9F0; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div style="width:80%; height:85%; background:linear-gradient(145deg,#d8e4f0,#b8ccde); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.12);">
+          <div style="display:flex; gap:2px;">
+            <div style="width:140px; height:190px; background:#1B4BAE; padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:#fff; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">용산역 CJ WORK ON<br>아이파크몰</div>
+              <div style="background:rgba(255,255,255,0.1); height:80px; display:flex; align-items:center; justify-content:center; font-size:20px;">🗺</div>
+              <div style="color:rgba(255,255,255,0.6); font-size:7px; font-family:'Noto Sans KR',sans-serif;">즐기세도 CJ ...</div>
+            </div>
+            <div style="width:20px; background:#D42C2C;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#1B4BAE; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:0; left:0; width:60%; height:100%; background:rgba(255,255,255,0.05);"></div>
+        <div style="display:flex; gap:2px; z-index:1;">
+          <div style="width:120px; height:170px; background:rgba(255,255,255,0.1); padding:10px; display:flex; flex-direction:column; gap:6px;">
+            <div style="color:#fff; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">왕산역 CJ WORK ON</div>
+            <div style="height:60px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:16px;">🗺</div>
+            <div style="display:flex; flex-direction:column; gap:2px; margin-top:4px;">
+              <div style="height:3px; background:rgba(255,255,255,0.4); border-radius:1px;"></div>
+              <div style="height:3px; background:rgba(255,255,255,0.3); border-radius:1px; width:80%;"></div>
+            </div>
+          </div>
+          <div style="width:6px; background:#D42C2C;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: 3 images -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px;">
+      <div style="background:#D42C2C; padding:20px; display:flex; align-items:center; justify-content:center;">
+        <div style="background:rgba(255,255,255,0.9); padding:14px; width:90%; height:90%; display:flex; flex-direction:column; gap:6px;">
+          <div style="color:#D42C2C; font-size:10px; font-family:'Barlow',sans-serif; font-weight:700;">CJ그룹 가꿈오피스<br>서울역 가이드북</div>
+          <div style="color:#D42C2C; font-size:9px; font-family:'Barlow',sans-serif; font-weight:700; margin-top:4px;">GUIDE OF CONTENT</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:2px; margin-top:4px;">
+            <div style="height:3px; background:#1B4BAE; border-radius:1px;"></div>
+            <div style="height:3px; background:#eee; border-radius:1px;"></div>
+            <div style="height:3px; background:#eee; border-radius:1px; width:80%;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#E8EEF8; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <div style="display:flex; gap:2px; width:100%; height:100%;">
+          <div style="flex:1; background:#fff; padding:10px; display:flex; flex-direction:column; gap:4px;">
+            <div style="color:#1B4BAE; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">서울역 CJ WORK ON<br>프런티어빌딩</div>
+            <div style="height:50px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:4px;">🗺</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#F0B429; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <div style="display:flex; gap:2px; width:100%; height:100%;">
+          <div style="flex:1; background:rgba(255,255,255,0.9); padding:10px; display:flex; flex-direction:column; gap:4px;">
+            <div style="color:#1B4BAE; font-size:8px; font-family:'Barlow',sans-serif; font-weight:700;">용산역 CJ WORK ON<br>아이파크몰</div>
+            <div style="height:50px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:4px;">🗺</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 14: TASK ==================== -->
+<div class="page-label">Page 14 — 한국기술진흥원 TASK</div>
+<div class="page page-white" id="page14">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2 style="font-size:22px;">한국기술진흥원<br>TASK</h2>
+      <div class="sub">Technology Advice Solutions<br>From Korea</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">한국기술진흥원</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Branding</span>
+      <span class="wtag">Identity Design</span>
+      <span class="wtag">Editorial Design</span>
+      <span class="wtag">Graphic Design</span>
+      <span class="wtag">Poster Design</span>
+      <span class="wtag">Design Guideline</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Content: mosaic teal/white grid -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-columns:1fr 1fr 0.7fr; grid-template-rows:1.1fr 1fr; gap:3px; background:#ddd;">
+    <!-- Signage on wall -->
+    <div style="background:#F0F4F2; display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="background:#E8EFEC; width:80%; height:80%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+        <div style="text-align:center;">
+          <div style="width:48px; height:48px; margin:0 auto 12px; border:2px solid #1B7B6E; display:flex; align-items:center; justify-content:center;">
+            <svg width="28" height="32" viewBox="0 0 28 32" fill="none">
+              <path d="M14 2 L26 8 L26 28 L14 22 L2 28 L2 8 Z" fill="none" stroke="#1B7B6E" stroke-width="2"/>
+            </svg>
+          </div>
+          <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:16px; color:#1B7B6E; letter-spacing:0.1em;">TASK</div>
+          <div style="font-size:8px; color:#666; font-family:'Barlow',sans-serif; margin-top:4px; line-height:1.4;">Technology Advice and<br>Solutions from Korea</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Envelope mockup -->
+    <div style="background:#1B7B6E; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:180px; height:130px; background:#fff; padding:16px; position:relative; box-shadow:4px 4px 12px rgba(0,0,0,0.2);">
+          <div style="position:absolute; top:12px; left:16px; display:flex; align-items:center; gap:6px;">
+            <div style="width:16px; height:20px; border:1.5px solid #1B7B6E;"></div>
+            <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:10px; color:#1B7B6E; letter-spacing:0.1em;">TASK</span>
+          </div>
+          <div style="position:absolute; bottom:16px; right:16px; width:60px; height:36px; border:1px solid #ddd;"></div>
+        </div>
+        <div style="width:160px; height:100px; background:#fff; padding:12px; box-shadow:4px 4px 12px rgba(0,0,0,0.2);">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+            <div style="width:12px; height:16px; border:1.5px solid #1B7B6E;"></div>
+            <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:8px; color:#1B7B6E;">TASK</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <div style="height:2px; background:#eee; border-radius:1px;"></div>
+            <div style="height:2px; background:#eee; border-radius:1px; width:70%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flag mockup -->
+    <div style="background:#87CEDC; display:flex; align-items:flex-start; justify-content:center; padding:20px;">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="width:60px; height:90px; background:#1B7B6E; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;">
+            <div style="width:20px; height:24px; border:1.5px solid rgba(255,255,255,0.6);"></div>
+            <span style="color:#fff; font-size:7px; font-family:'Barlow',sans-serif; font-weight:700;">TASK</span>
+          </div>
+          <div style="width:2px; height:60px; background:#666;"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="width:60px; height:90px; background:#fff; border:1px solid #1B7B6E; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;">
+            <div style="width:20px; height:24px; border:1.5px solid #1B7B6E;"></div>
+            <span style="color:#1B7B6E; font-size:7px; font-family:'Barlow',sans-serif; font-weight:700;">TASK</span>
+          </div>
+          <div style="width:2px; height:60px; background:#666;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recruit poster -->
+    <div style="background:#1B7B6E; display:flex; align-items:center; justify-content:center; padding:20px; grid-column:span 2;">
+      <div style="display:flex; gap:12px;">
+        <div style="width:150px; height:210px; background:linear-gradient(135deg,#0d4a3e,#1B7B6E); padding:16px; position:relative; overflow:hidden; box-shadow:4px 4px 16px rgba(0,0,0,0.3);">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:60%; background:rgba(0,0,0,0.2);"></div>
+          <div style="position:relative; z-index:1;">
+            <div style="font-family:'Barlow',sans-serif; font-weight:900; font-size:22px; color:#fff; line-height:0.9; letter-spacing:-0.02em;">TASK<br>RE-<br>CRUIT</div>
+          </div>
+          <div style="position:absolute; bottom:16px; left:16px; right:16px;">
+            <div style="color:rgba(255,255,255,0.7); font-size:8px; font-family:'Barlow',sans-serif;">3.4 — 3.15</div>
+          </div>
+        </div>
+        <div style="width:150px; height:210px; background:#F5F5F0; padding:16px; box-shadow:4px 4px 16px rgba(0,0,0,0.2);">
+          <div style="font-family:'Barlow',sans-serif; font-weight:900; font-size:20px; color:#1B7B6E; line-height:0.9; letter-spacing:-0.02em; margin-bottom:12px;">TASK<br>RE-<br>CRUIT</div>
+          <div style="display:flex; flex-direction:column; gap:3px; margin-top:8px;">
+            <div style="height:3px; background:#1B7B6E; border-radius:1px;"></div>
+            <div style="height:3px; background:#eee; border-radius:1px; width:80%;"></div>
+            <div style="height:3px; background:#eee; border-radius:1px; width:90%;"></div>
+          </div>
+          <div style="color:#666; font-size:8px; font-family:'Barlow',sans-serif; margin-top:8px;">2023.3.4<br>3.13 24:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ID card -->
+    <div style="background:#E8F4F0; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:70px; height:90px; background:#fff; border:1px solid #1B7B6E; padding:8px; display:flex; flex-direction:column; align-items:center; gap:4px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+          <div style="width:20px; height:20px; border:1.5px solid #1B7B6E; display:flex; align-items:center; justify-content:center; font-size:8px;">T</div>
+          <div style="color:#1B7B6E; font-size:7px; font-family:'Barlow',sans-serif; font-weight:700;">TASK</div>
+          <div style="width:40px; height:30px; background:#f0f0f0; margin-top:4px;"></div>
+        </div>
+        <div style="width:70px; height:80px; background:#1B7B6E; padding:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+          <div style="width:20px; height:24px; border:1.5px solid rgba(255,255,255,0.6);"></div>
+          <div style="color:#fff; font-size:7px; font-family:'Barlow',sans-serif; font-weight:700;">TASK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 15: SEERIES ==================== -->
+<div class="page-label">Page 15 — seeries (Glasses Brand)</div>
+<div class="page page-white" id="page15">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2 style="font-family:'Barlow',sans-serif; font-weight:300; letter-spacing:-0.02em; font-size:32px;">seeries</h2>
+      <div class="sub">Glasses</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">다비치 안경</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Identity Design</span>
+      <span class="wtag">Design Guideline</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Seeries content: clean minimal B&W -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr 1fr; gap:3px; background:#ddd;">
+    <!-- Glasses + case large -->
+    <div style="background:#F0F0F0; display:flex; align-items:center; justify-content:center; padding:32px; grid-row:span 2;">
+      <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+        <!-- Sunglasses on box -->
+        <div style="background:#fff; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12); display:flex; flex-direction:column; align-items:center; gap:12px; width:260px;">
+          <svg width="100" height="40" viewBox="0 0 100 40">
+            <ellipse cx="28" cy="22" rx="18" ry="13" fill="#1a1a1a" opacity="0.8"/>
+            <ellipse cx="72" cy="22" rx="18" ry="13" fill="#1a1a1a" opacity="0.8"/>
+            <path d="M46 22 L54 22" stroke="#666" stroke-width="1.5"/>
+            <path d="M10 20 Q6 16 4 12" stroke="#666" stroke-width="1.5" fill="none"/>
+            <path d="M90 20 Q94 16 96 12" stroke="#666" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div style="width:120px; height:32px; border:1px solid #ccc; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:13px; color:#333; letter-spacing:0.05em;">seeries</span>
+          </div>
+        </div>
+        <!-- Wire frames -->
+        <div style="background:#1a1a1a; padding:20px; width:260px; display:flex; align-items:center; justify-content:center; gap:16px; box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <svg width="100" height="40" viewBox="0 0 100 40">
+            <ellipse cx="28" cy="22" rx="18" ry="13" fill="none" stroke="#777" stroke-width="1"/>
+            <ellipse cx="72" cy="22" rx="18" ry="13" fill="none" stroke="#777" stroke-width="1"/>
+            <path d="M46 22 L54 22" stroke="#777" stroke-width="1"/>
+            <path d="M10 20 Q6 16 4 12" stroke="#777" stroke-width="1" fill="none"/>
+            <path d="M90 20 Q94 16 96 12" stroke="#777" stroke-width="1" fill="none"/>
+          </svg>
+          <div style="width:60px; height:40px; border:1px solid #555; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:10px; color:#888;">seeries</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand identity guide collage top right -->
+    <div style="background:#2a2a2a; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:3px; width:100%; height:100%;">
+        <div style="background:#fff; display:flex; align-items:center; justify-content:center; padding:8px;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:12px; color:#333; letter-spacing:0.05em;">seeries</span>
+        </div>
+        <div style="background:#1a1a1a; display:flex; align-items:center; justify-content:center; padding:8px;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:12px; color:#fff; letter-spacing:0.05em;">seeries</span>
+        </div>
+        <div style="background:#e0e0e0; display:flex; align-items:center; justify-content:center; font-size:20px;">👁</div>
+        <div style="background:#333; display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff; opacity:0.5;">S</div>
+      </div>
+    </div>
+
+    <!-- Business cards bottom right -->
+    <div style="background:#E8E8E8; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="width:180px; height:100px; background:#fff; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,0.12); display:flex; flex-direction:column; justify-content:space-between;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:14px; color:#333; letter-spacing:0.05em;">seeries</span>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <div style="height:1px; background:#ddd;"></div>
+            <div style="height:1px; background:#ddd; width:60%;"></div>
+          </div>
+        </div>
+        <div style="width:180px; height:100px; background:#1a1a1a; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,0.2); display:flex; flex-direction:column; justify-content:space-between;">
+          <span style="font-family:'Barlow',sans-serif; font-weight:300; font-size:14px; color:#fff; letter-spacing:0.05em;">seeries</span>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <div style="height:1px; background:#444;"></div>
+            <div style="height:1px; background:#444; width:60%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 16: 욕망의 북카페 (1) ==================== -->
+<div class="page-label">Page 16 — 욕망의 북카페 (Book Cafe 1)</div>
+<div class="page page-white" id="page16">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2 style="font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:22px; letter-spacing:-0.01em;">욕망의 북카페</h2>
+      <div class="sub">Book Cafe</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">유튜버 '자청'</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Branding</span>
+      <span class="wtag">Identity Design</span>
+      <span class="wtag">Editorial Design</span>
+      <span class="wtag">Graphic Design</span>
+      <span class="wtag">Design Guideline</span>
+      <span class="wtag">Interior Concept Design</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Yokmang content - warm brown tones -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-columns:1fr 1fr 0.8fr; grid-template-rows:1fr 1fr; gap:3px; background:#ddd;">
+    <!-- Window/cafe signage -->
+    <div style="background:#C8A870; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="text-align:center;">
+        <!-- Logo recreation -->
+        <div style="margin-bottom:12px;">
+          <svg width="60" height="70" viewBox="0 0 60 70" fill="none">
+            <rect x="20" y="8" width="20" height="54" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+            <line x1="20" y1="8" x2="30" y2="16" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+            <line x1="40" y1="8" x2="30" y2="16" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div style="font-family:'Noto Sans KR',sans-serif; font-size:13px; color:#fff; font-weight:500; letter-spacing:0.05em;">욕망의 북카페</div>
+        <div style="font-family:'Barlow',sans-serif; font-size:9px; color:rgba(255,255,255,0.7); margin-top:4px; letter-spacing:0.1em;">YOK MANG</div>
+      </div>
+    </div>
+
+    <!-- Business card mockup -->
+    <div style="background:#2a2520; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:180px; height:100px; background:#C8A870; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:4px 4px 12px rgba(0,0,0,0.4);">
+          <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:13px; color:#fff; letter-spacing:0.15em;">YOK MANG</span>
+          <div style="font-family:'Noto Sans KR',sans-serif; font-size:9px; color:rgba(255,255,255,0.7);">욕망의 북카페</div>
+        </div>
+        <div style="width:180px; height:100px; background:#1a1a1a; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:4px 4px 12px rgba(0,0,0,0.4);">
+          <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:13px; color:#C8A870; letter-spacing:0.15em;">YOK MANG</span>
+          <div style="font-family:'Noto Sans KR',sans-serif; font-size:9px; color:rgba(255,255,255,0.5);">욕망의 북카페</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coffee cup -->
+    <div style="background:#F5F0E8; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="text-align:center;">
+        <div style="width:80px; height:100px; background:linear-gradient(180deg,#fff 0%,#f5f0e8 100%); margin:0 auto; border-radius:4px 4px 8px 8px; border:1px solid #e0d8c8; display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+          <div style="text-align:center;">
+            <svg width="24" height="28" viewBox="0 0 24 28">
+              <rect x="7" y="2" width="10" height="24" stroke="#C8A870" stroke-width="1" fill="none"/>
+              <line x1="7" y1="2" x2="12" y2="6" stroke="#C8A870" stroke-width="1"/>
+              <line x1="17" y1="2" x2="12" y2="6" stroke="#C8A870" stroke-width="1"/>
+            </svg>
+            <div style="font-family:'Noto Sans KR',sans-serif; font-size:7px; color:#C8A870; margin-top:3px;">욕망의 북카페</div>
+          </div>
+        </div>
+        <div style="width:90px; height:8px; background:#e0d8c8; border-radius:50%; margin:4px auto 0;"></div>
+      </div>
+    </div>
+
+    <!-- Starburst/graphic pattern -->
+    <div style="background:#7B5A2A; display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="text-align:center;">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <g transform="translate(60,60)">
+            <line x1="0" y1="-50" x2="0" y2="50" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="-50" y1="0" x2="50" y2="0" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="-35" y1="-35" x2="35" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="35" y1="-35" x2="-35" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="-15" y1="-48" x2="15" y2="48" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <line x1="48" y1="-15" x2="-48" y2="15" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <line x1="-48" y1="-15" x2="48" y2="15" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <line x1="-15" y1="48" x2="15" y2="-48" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          </g>
+        </svg>
+        <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:10px; color:rgba(255,255,255,0.6); letter-spacing:0.15em; margin-top:8px;">YOK MANG</div>
+      </div>
+    </div>
+
+    <!-- Stationery set -->
+    <div style="background:#3a3530; display:flex; align-items:center; justify-content:center; padding:16px;">
+      <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start; width:90%;">
+        <div style="width:100%; height:60px; background:#1a1a1a; padding:8px; display:flex; align-items:center; gap:8px;">
+          <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:9px; color:#C8A870; letter-spacing:0.1em;">YOK MANG</div>
+        </div>
+        <div style="width:70%; height:40px; background:#fff; padding:6px; display:flex; align-items:center;">
+          <div style="font-family:'Noto Sans KR',sans-serif; font-size:7px; color:#333;">욕망의 북카페</div>
+        </div>
+        <div style="display:flex; gap:4px; width:100%; margin-top:4px;">
+          <div style="width:24px; height:24px; background:#C8A870; border-radius:50%;"></div>
+          <div style="width:24px; height:24px; background:#1a1a1a; border-radius:50%;"></div>
+          <div style="width:24px; height:24px; background:#7B5A2A; border-radius:50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apron/merchandise -->
+    <div style="background:#1a1a1a; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="text-align:center;">
+        <svg width="80" height="100" viewBox="0 0 80 100">
+          <path d="M15 10 Q10 15 10 25 L10 90 Q10 95 15 95 L65 95 Q70 95 70 90 L70 25 Q70 15 65 10 Z" fill="#3a3530" stroke="#555" stroke-width="1"/>
+          <path d="M25 10 Q28 5 40 5 Q52 5 55 10" fill="none" stroke="#555" stroke-width="1"/>
+          <g transform="translate(40,55)">
+            <rect x="-10" y="-12" width="20" height="24" stroke="#C8A870" stroke-width="0.8" fill="none"/>
+            <line x1="-10" y1="-12" x2="0" y2="-6" stroke="#C8A870" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="0" y2="-6" stroke="#C8A870" stroke-width="0.8"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 17: 욕망의 북카페 (2) ==================== -->
+<div class="page-label">Page 17 — 욕망의 북카페 (Book Cafe 2 - Interior)</div>
+<div class="page page-white" id="page17">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2 style="font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:22px;">욕망의 북카페</h2>
+      <div class="sub">Book Cafe</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">유튜버 '자청'</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">Branding</span>
+      <span class="wtag">Identity Design</span>
+      <span class="wtag">Editorial Design</span>
+      <span class="wtag">Graphic Design</span>
+      <span class="wtag">Design Guideline</span>
+      <span class="wtag">Interior Concept Design</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- Yokmang interior / exterior photos + guidebook -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-rows:1.2fr 1fr; gap:3px; background:#ddd;">
+    <!-- Top: 3 images -->
+    <div style="display:grid; grid-template-columns:1.5fr 0.8fr 1fr; gap:3px;">
+      <!-- Exterior building sign -->
+      <div style="background:#4a4030; display:flex; align-items:flex-end; justify-content:flex-start; padding:20px; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(70,56,40,0.3) 0%, rgba(30,24,16,0.8) 100%);"></div>
+        <div style="position:absolute; top:20px; left:20px; background:#1a1a1a; padding:12px 16px;">
+          <div style="font-family:'Noto Sans KR',sans-serif; font-size:14px; color:#C8A870; font-weight:700;">욕망의 북카페</div>
+          <svg width="24" height="28" viewBox="0 0 24 28" style="margin-top:8px;">
+            <rect x="7" y="2" width="10" height="24" stroke="#C8A870" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <!-- Building silhouette -->
+        <div style="position:absolute; bottom:0; right:0; width:60%; height:80%; background:rgba(0,0,0,0.2); border-left:1px solid rgba(255,255,255,0.1);"></div>
+      </div>
+
+      <!-- Cup in hand -->
+      <div style="background:#D8C8A0; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <div style="width:60px; height:80px; background:#fff; border-radius:2px 2px 6px 6px; border:1px solid #C8A870; display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+          <div style="text-align:center;">
+            <svg width="18" height="22" viewBox="0 0 18 22">
+              <rect x="5" y="1" width="8" height="20" stroke="#C8A870" stroke-width="0.8" fill="none"/>
+              <line x1="5" y1="1" x2="9" y2="4" stroke="#C8A870" stroke-width="0.8"/>
+              <line x1="13" y1="1" x2="9" y2="4" stroke="#C8A870" stroke-width="0.8"/>
+            </svg>
+            <div style="font-size:5px; color:#C8A870; font-family:'Noto Sans KR',sans-serif; margin-top:2px;">욕망의<br>북카페</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand guidebook pages -->
+      <div style="background:#C8B890; display:flex; align-items:center; justify-content:center; padding:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:3px; width:100%; height:100%;">
+          <div style="background:#1a1a1a; padding:6px; display:flex; align-items:center; justify-content:center; font-size:7px; color:#C8A870; font-family:'Noto Sans KR',sans-serif; text-align:center;">욕망의<br>북카페</div>
+          <div style="background:#C8A870; padding:6px; display:flex; align-items:center; justify-content:center; font-size:7px; color:#fff; font-family:'Noto Sans KR',sans-serif; text-align:center;">BRAND<br>GUIDE</div>
+          <div style="background:#fff; padding:6px; display:flex; align-items:center; justify-content:center; font-size:7px; color:#333; font-family:'Barlow',sans-serif; text-align:center;">COLOR<br>SYSTEM</div>
+          <div style="background:#7B5A2A; padding:6px; display:flex; align-items:center; justify-content:center; font-size:7px; color:#fff; font-family:'Barlow',sans-serif; text-align:center;">TYPO<br>GRAPHY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: building exterior + interior + signage -->
+    <div style="display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:3px;">
+      <!-- Exterior full building -->
+      <div style="background:#2a2520; display:flex; align-items:center; justify-content:center; padding:16px; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:16px;">
+          <div style="font-family:'Barlow',sans-serif; font-size:18px; font-weight:700; color:rgba(200,168,112,0.8); letter-spacing:0.05em;">욕망의 북카페</div>
+        </div>
+        <!-- Building lines -->
+        <div style="position:absolute; top:20px; right:0; width:40%; height:90%; border-left:1px solid rgba(255,255,255,0.1);">
+          <div style="position:absolute; bottom:0; left:0; right:0; height:60%; background:rgba(30,24,18,0.5);"></div>
+        </div>
+      </div>
+
+      <!-- Interior library -->
+      <div style="background:#3a3020; display:flex; align-items:center; justify-content:center; padding:12px;">
+        <!-- Bookshelves mockup -->
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-around; padding:8px;">
+          <div style="display:flex; gap:2px; align-items:flex-end; justify-content:center;">
+            <div style="width:6px; height:40px; background:#C8A870; opacity:0.8;"></div>
+            <div style="width:6px; height:32px; background:#8B6832; opacity:0.8;"></div>
+            <div style="width:6px; height:48px; background:#C8A870; opacity:0.8;"></div>
+            <div style="width:6px; height:36px; background:#6B4A22; opacity:0.8;"></div>
+            <div style="width:6px; height:44px; background:#C8A870; opacity:0.8;"></div>
+            <div style="width:6px; height:28px; background:#8B6832; opacity:0.8;"></div>
+            <div style="width:6px; height:40px; background:#C8A870; opacity:0.8;"></div>
+          </div>
+          <div style="height:1px; background:rgba(200,168,112,0.3);"></div>
+          <div style="display:flex; gap:2px; align-items:flex-end; justify-content:center;">
+            <div style="width:6px; height:36px; background:#6B4A22; opacity:0.8;"></div>
+            <div style="width:6px; height:44px; background:#C8A870; opacity:0.8;"></div>
+            <div style="width:6px; height:32px; background:#8B6832; opacity:0.8;"></div>
+            <div style="width:6px; height:48px; background:#C8A870; opacity:0.8;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signage card -->
+      <div style="background:#E0D4B8; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+          <div style="width:100px; height:140px; background:#fff; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,0.15); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <rect x="7" y="2" width="10" height="24" stroke="#C8A870" stroke-width="1"/>
+              <line x1="7" y1="2" x2="12" y2="6" stroke="#C8A870" stroke-width="1"/>
+              <line x1="17" y1="2" x2="12" y2="6" stroke="#C8A870" stroke-width="1"/>
+            </svg>
+            <div style="font-family:'Noto Sans KR',sans-serif; font-size:8px; color:#C8A870; text-align:center; line-height:1.5;">욕망의 북카페</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 18: NGF FITNESS ==================== -->
+<div class="page-label">Page 18 — NGF Fitness</div>
+<div class="page page-white" id="page18">
+  <div class="showcase-sidebar">
+    <div class="showcase-brand"><span>HERUE</span></div>
+    <div class="showcase-project-name">
+      <h2>NGF</h2>
+      <div class="sub">Fitness</div>
+    </div>
+    <div class="showcase-meta">
+      <div class="showcase-meta-label">CLIENT</div>
+      <div class="showcase-meta-value">장승 F&F (머슬매니아 대회)</div>
+    </div>
+    <div class="showcase-works-label">
+      <div class="wlabel">WORKS</div>
+      <span class="wtag">BX Strategy</span>
+      <span class="wtag">BX Design</span>
+      <span class="wtag">Identity Design</span>
+      <span class="wtag">Graphic Design</span>
+      <span class="wtag">Design Guideline</span>
+    </div>
+    <div class="showcase-footer">Copyrights 2023. HERUE all rights reserved.</div>
+  </div>
+
+  <!-- NGF content: dark blues, energetic -->
+  <div style="position:absolute; left:260px; top:0; right:0; bottom:0; display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:3px; background:#ddd;">
+    <!-- Top left: Brand strategy slides collage -->
+    <div style="background:#1A1A2E; padding:20px; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:6px;">
+      <!-- Slide 1 -->
+      <div style="background:#1A3FB5; padding:10px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="font-family:'Barlow',sans-serif; font-size:9px; color:rgba(255,255,255,0.5); letter-spacing:0.05em;">NGF</div>
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:10px; color:#fff; line-height:1.2;">Better<br>tomorrow<br>for you</div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div style="background:#0D0D1A; padding:10px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="font-family:'Barlow',sans-serif; font-size:9px; color:rgba(255,255,255,0.5);">NGF</div>
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <div style="height:2px; background:#1A3FB5;"></div>
+          <div style="height:2px; background:#1A3FB5; width:70%;"></div>
+          <div style="height:2px; background:#1A3FB5; width:80%;"></div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div style="background:#1A3FB5; padding:10px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="font-family:'Barlow',sans-serif; font-size:8px; color:rgba(255,255,255,0.5);">NGF</div>
+        <div style="font-family:'Barlow',sans-serif; font-size:8px; color:#fff; line-height:1.4;">Friendly<br>Connection<br>Professional<br>Trust<br>Speciality</div>
+      </div>
+      <!-- Slide 4 - running image -->
+      <div style="background:#0a0a1a; padding:10px; display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div style="font-family:'Barlow',sans-serif; font-size:9px; color:rgba(255,255,255,0.4); line-height:1.4;">건강한 내일을<br>향해서</div>
+        </div>
+      </div>
+      <!-- Slide 5 -->
+      <div style="background:#1A3FB5; padding:10px; display:flex; align-items:center; justify-content:center;">
+        <div style="width:30px; height:36px; border:1.5px solid rgba(255,255,255,0.6); border-radius:50% 50% 40% 40%; display:flex; align-items:center; justify-content:center;">
+          <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
+            <path d="M7 2 Q12 5 12 10 Q12 15 7 16 Q2 15 2 10 Q2 5 7 2Z" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Slide 6 -->
+      <div style="background:#0D0D1A; padding:10px; display:flex; flex-direction:column; gap:4px;">
+        <div style="font-size:8px; color:rgba(255,255,255,0.4); font-family:'Barlow',sans-serif;">Brand Design Principle</div>
+        <div style="font-size:7px; color:#fff; font-family:'Barlow',sans-serif; line-height:1.4;">Friendly<br>Connection</div>
+        <div style="font-size:7px; color:#fff; font-family:'Barlow',sans-serif; line-height:1.4;">Professional<br>&Trust</div>
+      </div>
+    </div>
+
+    <!-- Top right: roll-up banner -->
+    <div style="background:#2a2a3a; display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+        <div style="width:100px; height:200px; background:#1A3FB5; padding:14px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:4px 4px 16px rgba(0,0,0,0.4);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+            <div style="width:32px; height:36px; border:2px solid rgba(255,255,255,0.7); border-radius:50% 50% 40% 40%; display:flex; align-items:center; justify-content:center;">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+                <path d="M7 2 Q12 4 12 9 Q12 14 7 15 Q2 14 2 9 Q2 4 7 2Z" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
+              </svg>
+            </div>
+            <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:16px; color:#fff; letter-spacing:0.05em;">NGF</span>
+          </div>
+          <div style="font-family:'Barlow',sans-serif; font-size:9px; color:rgba(255,255,255,0.6); text-align:center; line-height:1.4;">START TODAY</div>
+        </div>
+        <div style="width:110px; height:8px; background:#333; border-radius:2px;"></div>
+      </div>
+    </div>
+
+    <!-- Bottom left: building signage + logo lockups -->
+    <div style="background:#0D0D1A; display:flex; align-items:center; justify-content:center; padding:24px; position:relative; overflow:hidden;">
+      <!-- Building signage effect -->
+      <div style="position:absolute; top:20px; left:20px; right:20px; bottom:20px; border:1px solid rgba(26,63,181,0.3);"></div>
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:12px; z-index:1;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:36px; height:40px; border:2px solid #1A3FB5; border-radius:50% 50% 40% 40%; display:flex; align-items:center; justify-content:center;">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+              <path d="M7 2 Q12 4 12 9 Q12 14 7 15 Q2 14 2 9 Q2 4 7 2Z" stroke="#1A3FB5" stroke-width="1.2" fill="none"/>
+            </svg>
+          </div>
+          <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:28px; color:#fff; letter-spacing:0.05em; text-shadow:0 0 20px rgba(26,63,181,0.8);">NGF</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; opacity:0.7;">
+          <div style="width:22px; height:26px; border:1.5px solid #1A3FB5; border-radius:50% 50% 40% 40%;"></div>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <span style="font-family:'Barlow',sans-serif; font-weight:700; font-size:9px; color:#fff; letter-spacing:0.05em;">NEXT GENERATION</span>
+            <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:14px; color:#fff; letter-spacing:0.1em;">NGF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom right: product packaging (bags) -->
+    <div style="background:#f0f0f0; display:flex; align-items:center; justify-content:center; padding:20px; gap:12px;">
+      <div style="width:80px; height:120px; background:#1A3FB5; border-radius:4px 4px 8px 8px; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:4px 4px 12px rgba(0,0,0,0.2);">
+        <div style="width:24px; height:28px; border:1.5px solid rgba(255,255,255,0.7); border-radius:50% 50% 40% 40%; display:flex; align-items:center; justify-content:center; font-size:10px; color:rgba(255,255,255,0.6);">G</div>
+        <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:12px; color:#fff; letter-spacing:0.1em;">NGF</span>
+      </div>
+      <div style="width:80px; height:120px; background:#0D0D1A; border-radius:4px 4px 8px 8px; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:4px 4px 12px rgba(0,0,0,0.2);">
+        <div style="width:24px; height:28px; border:1.5px solid rgba(255,255,255,0.5); border-radius:50% 50% 40% 40%;"></div>
+        <span style="font-family:'Barlow',sans-serif; font-weight:900; font-size:12px; color:#fff; letter-spacing:0.1em;">NGF</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
